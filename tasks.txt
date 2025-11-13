@@ -1,0 +1,30 @@
+Exercises and Practice Activities
+To solidify your understanding of API Key and Basic Authentication, complete the following exercises. For all exercises, remember to use environment variables for sensitive credentials (API keys, usernames, passwords) rather than hardcoding them.
+
+1. OpenWeatherMap API Key Integration (API Key in Query Parameter):
+
+Sign up for a free API key at OpenWeatherMap.
+Using both Net::HTTP and HTTParty, write a Ruby script that fetches the current weather for your hometown using the OpenWeatherMap "Current weather data" API.
+The API key needs to be passed as a query parameter (appid).
+The endpoint is https://api.openweathermap.org/data/2.5/weather.
+Include error handling for different HTTP status codes (e.g., 401, 404).
+Print the city name, temperature, and a brief description of the weather.
+
+
+2.GitHub API Basic Authentication (Basic Auth):
+
+The GitHub API supports Basic Authentication for personal access tokens (though they recommend OAuth for broader scenarios, Basic Auth works with tokens too for certain endpoints). Go to your GitHub settings, then "Developer settings" -> "Personal access tokens" -> "Tokens (classic)" and generate a new token with at least repo scope. Treat this token like a password.
+Using both Net::HTTP and HTTParty, write a Ruby script that makes a simple authenticated request to the GitHub API.
+A good endpoint to test with is https://api.github.com/user (this will return information about the authenticated user). Use your GitHub username and the generated personal access token as the password for Basic Authentication.
+Ensure your requests are made over HTTPS.
+Parse the JSON response and print your GitHub username and ID.
+
+
+3. Hypothetical Employee Directory API (Combined Practice):
+
+Imagine an internal EmployeeDirectory API that has two endpoints:
+/employees: Requires Basic Authentication (username: hr_admin, password: securepass). Returns a list of employees.
+/public/departments: Requires an API Key in the header X-Department-Key (key: dept_access_token). Returns a list of departments.
+Create a single Ruby client class (using HTTParty) that can interact with both endpoints.
+Implement methods for get_employees and get_departments, each applying the correct authentication method.
+Demonstrate successful calls to both methods.
